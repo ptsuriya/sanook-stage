@@ -1,0 +1,104 @@
+/* ---- Christmas ---- */
+.frame {
+  background: repeating-linear-gradient(#0f5a38 0 34px, #0b472c 34px 40px);
+  box-shadow: 0 10px 0 #06291a;
+}
+.frame::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  right: 20px;
+  top: -7px;
+  height: 20px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='26' viewBox='0 0 240 26'%3E%3Cpath d='M0 0h240v8c-8 10-18 10-26 3-8 12-24 16-34 4-8 8-20 8-27 0-9 13-27 12-34-1-8 7-19 6-25-2-9 14-29 14-37 1-8 7-18 6-24-2C24 20 8 20 0 8z' fill='%23fff'/%3E%3C/svg%3E")
+    0 0/184px 20px repeat-x;
+}
+.bulbs rect {
+  stroke: url(#xmas);
+}
+.bulbs rect + rect {
+  stroke: url(#xmas);
+  opacity: 0.4;
+}
+.holly {
+  position: absolute;
+  z-index: 2;
+  top: -20px;
+  width: 76px;
+  pointer-events: none;
+}
+.holly.l {
+  left: -12px;
+}
+.holly.r {
+  right: -12px;
+  transform: scaleX(-1);
+}
+h1::before {
+  content: '';
+  display: inline-block;
+  width: 1.15em;
+  height: 0.92em;
+  margin-right: 0.18em;
+  vertical-align: -0.08em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M14 60C16 26 40 4 62 10c16 5 22 18 26 32-10-10-18-12-24-10 10 8 14 18 14 28z' fill='%23fff' stroke='%237d0820' stroke-width='3'/%3E%3Cpath d='M14 60C16 26 40 4 62 10c16 5 22 18 26 32-10-10-18-12-24-10 10 8 14 18 14 28z' fill='%23e8344f'/%3E%3Crect x='6' y='54' width='78' height='20' rx='10' fill='%23fff'/%3E%3Ccircle cx='88' cy='46' r='10' fill='%23fff'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.desk {
+  background: linear-gradient(#fff 0 11px, #c9dfec 11px 15px, #c4122f 15px, #5a0416 60%);
+}
+.snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+.menu {
+  position: relative;
+}
+.menu > * {
+  position: relative;
+  z-index: 1;
+}
+.menu .pine {
+  position: fixed;
+  z-index: 0;
+  bottom: -2vh;
+  height: 62vh;
+  pointer-events: none;
+}
+.pine.l {
+  left: -3vw;
+}
+.pine.r {
+  right: -3vw;
+}
+.menu .ground {
+  position: fixed;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9vh;
+  width: 100%;
+  pointer-events: none;
+}
+.sleigh {
+  position: fixed !important;
+  z-index: 0 !important;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 30vh;
+  pointer-events: none;
+}
+@media (max-width: 1180px) {
+  .menu .pine {
+    height: 34vh;
+    opacity: 0.55;
+  }
+}

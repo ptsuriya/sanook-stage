@@ -1,0 +1,229 @@
+.menu {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 20px;
+  overflow: auto;
+  background: repeating-conic-gradient(from 0deg at 50% 110%, #d31a38 0 6deg, var(--red) 6deg 12deg);
+}
+.menu h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 60px);
+}
+.menu p {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+}
+.credits {
+  margin-top: 22px;
+  font-size: 14px;
+}
+.credits a {
+  color: #fff;
+}
+.cards a {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 10px 0 #5a0416;
+  transition: transform 0.15s;
+}
+.cards a:hover {
+  transform: translateY(-6px);
+}
+.cards .art {
+  height: clamp(120px, 30vh, 260px);
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  overflow: hidden;
+  background: var(--sun);
+}
+.cards .art > svg {
+  width: 100%;
+  height: 100%;
+}
+.cards .art canvas {
+  width: 100%;
+  height: 100%;
+}
+.mg g,
+.mp g {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: 3.6s ease-in-out infinite;
+}
+.mg .body {
+  animation-name: mBody;
+}
+.mg .lid {
+  transform-origin: 100% 100%;
+  animation-name: mLid;
+}
+.mg .who1 {
+  animation-name: mWho;
+}
+.mg .bits {
+  transform-origin: 50% 100%;
+  animation-name: mBits;
+}
+.mp .slip {
+  animation-name: mSlip;
+}
+.mp .plate {
+  animation-name: mPlate;
+}
+@keyframes mBody {
+  0%,
+  8%,
+  18%,
+  100% {
+    transform: none;
+  }
+  4%,
+  12% {
+    transform: rotate(-2deg);
+  }
+  15% {
+    transform: scale(1.04, 0.95);
+  }
+  22% {
+    transform: scale(0.98, 1.03);
+  }
+  28% {
+    transform: none;
+  }
+}
+@keyframes mLid {
+  0%,
+  8%,
+  100% {
+    transform: none;
+  }
+  4%,
+  12% {
+    transform: rotate(-2deg);
+  }
+  17% {
+    transform: translateY(4px);
+  }
+  30%,
+  74% {
+    transform: translate(26px, -40px) rotate(28deg);
+  }
+  52% {
+    transform: translate(26px, -45px) rotate(32deg);
+  }
+  88% {
+    transform: none;
+  }
+}
+@keyframes mWho {
+  0%,
+  18%,
+  86%,
+  100% {
+    transform: translateY(64px);
+  }
+  32% {
+    transform: translateY(-8px);
+  }
+  40%,
+  72% {
+    transform: none;
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+  62% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes mBits {
+  0%,
+  18% {
+    transform: translateY(70px) scale(0.1);
+    opacity: 0;
+  }
+  30% {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+@keyframes mSlip {
+  0%,
+  12%,
+  92%,
+  100% {
+    transform: none;
+  }
+  28% {
+    transform: translateX(26px);
+  }
+  38% {
+    transform: translateX(8px);
+  }
+  56%,
+  80% {
+    transform: translateX(62px);
+  }
+}
+@keyframes mPlate {
+  0%,
+  12%,
+  92%,
+  100% {
+    transform: none;
+  }
+  3%,
+  9% {
+    transform: rotate(-1.5deg);
+  }
+  6% {
+    transform: rotate(1.5deg);
+  }
+  28% {
+    transform: translateX(-22px);
+  }
+  38% {
+    transform: translateX(-6px);
+  }
+  56%,
+  80% {
+    transform: translateX(-62px);
+  }
+}
+.cards b {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding-top: 12px;
+}
+.cards small {
+  font-size: 16px;
+  padding: 0 16px 18px;
+}

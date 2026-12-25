@@ -1,0 +1,139 @@
+.race {
+  position: relative;
+  height: 100%;
+}
+.track {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+.race-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  padding: 0 10px;
+}
+.prize-pick {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 6px 8px 6px 18px;
+  font-weight: 500;
+  max-width: 100%;
+}
+.prize-pick select {
+  font: inherit;
+  min-height: 44px;
+  max-width: min(300px, 56vw);
+  border: 0;
+  border-radius: 99px;
+  padding: 0 12px;
+  background: #f3dde1;
+  color: var(--ink);
+}
+.message {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42%;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(18px, 3vw, 32px);
+  color: #fff;
+  text-shadow: 0 2px 6px #000;
+}
+.winners {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.live .winners {
+  visibility: hidden;
+}
+.message.all {
+  top: auto;
+  bottom: 92px;
+}
+.winners.all {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  overflow: hidden auto;
+  max-height: calc(100% - 90px);
+}
+.win {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 4px 6px;
+}
+.win img,
+.win .round {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.win .round {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+}
+.win span {
+  line-height: 1.35;
+}
+.win b,
+.win small {
+  display: block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.win small {
+  font-size: 14px;
+  color: var(--red);
+}
+.win .x {
+  width: 36px;
+  min-height: 36px;
+}
+
+.race-bar button {
+  min-height: 56px;
+  border-radius: 99px;
+  font-size: 18px;
+  padding: 8px 22px;
+}
+.race-bar .big {
+  font-size: 26px;
+  font-weight: 700;
+  padding: 8px 36px;
+  box-shadow: 0 5px 0 #b08c00;
+}
+.message.low {
+  top: auto;
+  bottom: 92px;
+}

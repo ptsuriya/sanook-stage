@@ -1,0 +1,325 @@
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: repeating-linear-gradient(#8f0c27 0 34px, #6d0419 34px 40px);
+  border-radius: 26px;
+  padding: 26px;
+  box-shadow: 0 10px 0 #5a0416;
+}
+.bulbs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.bulbs rect {
+  x: 12px;
+  y: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 0 34;
+  stroke: var(--sun);
+}
+.bulbs rect + rect {
+  stroke-dashoffset: 17;
+  stroke: #fff3a8;
+  opacity: 0.35;
+}
+.run .bulbs rect {
+  animation: blink 0.5s steps(1) infinite;
+}
+.run .bulbs rect + rect {
+  animation-delay: -0.25s;
+}
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.board {
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-content: safe center;
+  padding: 4px;
+}
+.tile {
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: calc(var(--w) * 1.2);
+  padding: 0;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.09);
+  background: var(--teal);
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.03) #fff,
+    0 5px 0 #4a0312;
+  transition: transform 0.15s;
+}
+.tile:hover {
+  transform: translateY(-4px);
+}
+.tile.lit {
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * 0.06) var(--sun),
+    0 0 0 5px var(--sun);
+  transform: scale(1.05);
+  z-index: 2;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--w) * 0.03);
+  border-radius: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+.face .pic {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.06) calc(var(--w) * 0.06) 0 0;
+  background: var(--teal);
+}
+.pic > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.face b {
+  display: block;
+  font-weight: 500;
+  font-size: max(13px, calc(var(--w) * 0.105));
+  line-height: 1.5;
+  padding: 0 4px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.5em;
+}
+.face b:empty {
+  display: none;
+}
+.face:has(b:empty) .pic {
+  border-radius: calc(var(--w) * 0.06);
+}
+.face:has(b:empty) img {
+  object-position: 25% 50%;
+}
+.num {
+  box-shadow: 0 0 0 2px #fff;
+  position: absolute;
+  left: calc(var(--w) * 0.06);
+  top: calc(var(--w) * 0.06);
+  min-width: calc(var(--w) * 0.32);
+  height: calc(var(--w) * 0.32);
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: max(13px, calc(var(--w) * 0.2));
+  line-height: 1;
+}
+.prize {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6%;
+  border-radius: inherit;
+  color: var(--red);
+  background: #fff;
+  box-shadow: inset 0 0 0 calc(var(--w) * 0.035) var(--sun);
+}
+.prize.dud {
+  color: #4c565a;
+  background: #d5dcdd;
+  box-shadow: inset 0 0 0 calc(var(--w) * 0.035) #8b989b;
+}
+.prize {
+  overflow: hidden;
+}
+.prize strong {
+  display: block;
+  width: 100%;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  font-size: 14px;
+}
+.tile .prize {
+  padding-top: calc(var(--w) * 0.3);
+}
+.prize.person,
+.tile .prize.person {
+  padding: calc(var(--w) * 0.035);
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+.who .pic {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.03);
+}
+.who b {
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  font-size: max(13px, calc(var(--w) * 0.13));
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.who b:empty {
+  display: none;
+}
+.pic {
+  container-type: size;
+}
+.name {
+  display: grid !important;
+  place-items: center;
+  padding: 6%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 20cqmin;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.note {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 8px 18px;
+  min-height: 76px;
+}
+.turn strong {
+  font-size: clamp(20px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.pick {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 10px 26px;
+}
+.lucky-go {
+  background: var(--tealD);
+  font-weight: 700;
+}
+.turn {
+  flex-wrap: wrap;
+}
+.board.split .tile.open {
+  --w: var(--wo);
+  order: 2;
+}
+.board.split::after {
+  content: 'เปิดแล้ว';
+  order: 1;
+  flex: 0 0 100%;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 26px;
+  text-align: center;
+  border-top: 3px dashed #ffffff50;
+  margin-top: 14px;
+}
+.tile.lucky {
+  z-index: 3;
+  animation: lucky 0.7s ease-in-out infinite alternate;
+}
+@keyframes lucky {
+  from {
+    box-shadow:
+      inset 0 0 0 calc(var(--w) * 0.06) var(--sun),
+      0 0 0 5px var(--sun),
+      0 0 24px #ffd91a;
+    transform: none;
+  }
+  to {
+    box-shadow:
+      inset 0 0 0 calc(var(--w) * 0.06) var(--sun),
+      0 0 0 9px var(--sun),
+      0 0 34px 6px #ffd91ab0;
+    transform: scale(var(--grow, 1.05));
+  }
+}
+
+.face.plain .pic {
+  border-radius: calc(var(--w) * 0.06);
+}
+.board:not(.scrolls) {
+  overflow: visible;
+}
+.board.scrolls {
+  padding: 20px 16px;
+}
+.turn .pic {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--sun);
+}
+.turn button {
+  font-size: 18px;
+  min-height: 52px;
+}
+.turn .pick {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 10px 26px;
+}
+.turn .lucky-go {
+  background: var(--tealD);
+  font-weight: 700;
+}
+.turn [aria-pressed='true'] {
+  background: var(--sun);
+  color: var(--ink);
+}
